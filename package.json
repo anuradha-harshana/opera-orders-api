@@ -1,0 +1,15 @@
+{
+  "name": "opera-orders-api",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": { "build": "nest build", "start": "node dist/main.js" },
+  "dependencies": {
+    "@nestjs/common": "^10.4.0",
+    "@nestjs/core": "^10.4.0",
+    "@nestjs/platform-express": "^10.4.0",
+    "@aws-sdk/client-secrets-manager": "^3.600.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1"
+  },
+  "devDependencies": { "@nestjs/cli": "^10.4.0", "typescript": "^5.5.0" }
+}

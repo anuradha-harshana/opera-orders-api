@@ -1,0 +1,21 @@
+services:
+  api:
+    build: .
+    ports:
+      - "4000:4000"
+    environment:
+      DATABASE_URL: postgres://orders@db:5432/orders
+      REDIS_URL: redis://cache:6379
+    depends_on:
+      - db
+      - cache
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: orders
+    volumes:
+      - orders-data:/var/lib/postgresql/data
+  cache:
+    image: redis:7
+volumes:
+  orders-data:
