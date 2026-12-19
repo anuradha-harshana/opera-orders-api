@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Post } from '@nestjs/common';
 import { OrdersService, type Order } from './orders.service';
 
 @Controller('orders')
@@ -13,4 +13,7 @@ export class OrdersController {
 
   @Post()
   create(@Body() body: { item: string; quantity: number }): Order { return this.orders.create(body.item, body.quantity); }
+
+  @Delete(':id')
+  remove(@Param('id') id: string): Order { return this.orders.remove(id); }
 }

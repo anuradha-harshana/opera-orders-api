@@ -19,4 +19,10 @@ export class OrdersService {
     this.orders.push(order);
     return order;
   }
+
+  remove(id: string): Order {
+    const order = this.find(id);
+    this.orders.splice(this.orders.indexOf(order), 1);
+    return order;
+  }
 }
