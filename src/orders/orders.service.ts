@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 
-export type Order = { id: string; item: string; quantity: number };
+export type OrderStatus = 'placed' | 'shipped';
+export type Order = { id: string; item: string; quantity: number; status: OrderStatus };
 
 @Injectable()
 export class OrdersService {
@@ -15,7 +16,7 @@ export class OrdersService {
   }
 
   create(item: string, quantity: number): Order {
-    const order = { id: String(this.orders.length + 1), item, quantity };
+    const order: Order = { id: String(this.orders.length + 1), item, quantity, status: 'placed' };
     this.orders.push(order);
     return order;
   }
